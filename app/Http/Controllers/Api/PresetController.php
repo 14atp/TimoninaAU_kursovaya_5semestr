@@ -7,6 +7,7 @@ use App\Http\Requests\StorePresetRequest;
 use App\Http\Requests\UpdatePresetRequest;
 use App\Models\Preset;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class PresetController extends Controller
 {
@@ -26,20 +27,20 @@ class PresetController extends Controller
 
     public function show(Preset $preset)
     {
-        // Пока разрешаем смотреть только владельцу (проверка прав будет на шаге 5)
+        Gate::authorize('view', $preset);
         return response()->json($preset);
     }
 
     public function update(UpdatePresetRequest $request, Preset $preset)
     {
-        // Пока разрешаем обновлять только владельцу (проверка прав будет на шаге 5)
+        Gate::authorize('update', $preset);
         $preset->update($request->validated());
         return response()->json($preset);
     }
 
     public function destroy(Preset $preset)
     {
-        // Пока разрешаем удалять только владельцу (проверка прав будет на шаге 5)
+        Gate::authorize('delete', $preset);
         $preset->delete();
         return response()->json(null, 204);
     }
