@@ -29,4 +29,13 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function presets()
+    {
+        return $this->hasMany(Preset::class);
+    }
+
+    public function presetAccesses()
+    {
+        return $this->hasMany(PresetAccess::class);
+    }
 }
