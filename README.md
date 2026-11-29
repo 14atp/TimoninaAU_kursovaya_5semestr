@@ -37,23 +37,33 @@
 ```bash
 git clone https://github.com/14atp/TimoninaAU_kursovaya_5semestr.git
 cd preset-service
+```
+
 
 ### Шаг 2. Настройка окружения
 Создайте файл конфигурации из шаблона:
+```bash
 cp .env.example .env
+```
 
 ### Шаг 3. Установка зависимостей
 Если у вас не установлен Composer локально, установите зависимости через Docker:
+```bash
 docker run --rm -v $(pwd):/app composer install
+```
 
 ### Шаг 4. Запуск контейнеров Docker
 Убедитесь, что Docker Desktop запущен, и выполните:
+```bash
 ./vendor/bin/sail up -d
+```
 (Первый запуск может занять несколько минут, так как скачиваются образы).
 
 ### Шаг 5. Инициализация базы данных
+```bash
 ./vendor/bin/sail artisan key:generate
 ./vendor/bin/sail artisan migrate
+```
 
 ### Шаг 6. Доступ к приложению
 Откройте браузер и перейдите по адресу: http://localhost
