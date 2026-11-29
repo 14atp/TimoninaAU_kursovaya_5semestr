@@ -21,6 +21,7 @@
                         <div class="card-body">
                             <h5 class="card-title">{{ $preset->name }}</h5>
                             <p class="card-text">{{ $preset->description }}</p>
+                            <p class="text-muted small">Автор: {{ $preset->user->name }}</p>
                             <p class="text-muted">Публичный: {{ $preset->is_public ? 'Да' : 'Нет' }}</p>
                             <a href="{{ route('web.presets.show', $preset) }}" class="btn btn-sm btn-info">Смотреть</a>
                             <a href="{{ route('web.presets.edit', $preset) }}" class="btn btn-sm btn-warning">Редактировать</a>

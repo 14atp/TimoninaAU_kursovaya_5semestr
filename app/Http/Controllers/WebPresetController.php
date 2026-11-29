@@ -14,7 +14,12 @@ class WebPresetController extends Controller
 
     public function index(Request $request)
     {
-        $presets = $request->user()->presets()->latest()->get();
+        // Показываем свои пресеты ИЛИ публичные пресеты других пользователей
+        $presets = \App\Models\Preset::where('user_id', $request->user()->id)
+            ->orWhere('is_public', true)
+            ->latest()
+            ->get();
+            
         return view('presets.index', compact('presets'));
     }
 
